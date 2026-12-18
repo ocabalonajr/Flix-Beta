@@ -81,8 +81,30 @@
 :root[data-motion=off] .motion-layer,:root[data-motion=off] .motion-activity{display:none!important}
 :root[data-motion=off] .motion-lift,:root[data-motion=off] .motion-settle,:root[data-motion=off] .motion-transport,:root[data-motion=off] .motion-dialog,:root[data-motion=off] .motion-mascot,:root[data-motion=off] .motion-download{animation:none!important;transition:none!important;transform:none!important}
 
+</style><style id="pixyguide-style">
+/* Jade — chrome polish and the shared contextual help overlay. */
+:root{--guide-bg:#242330;--guide-fg:#f7f4ff;--guide-muted:#d0c7e5;--guide-border:#605774;--guide-key:#403950}
+:root[data-theme="daylight"]{--guide-bg:#fdfaff;--guide-fg:#30253e;--guide-muted:#605472;--guide-border:#c4b8db;--guide-key:#e7def3}
+.host-app>header{box-shadow:0 3px 16px #16131f26}
+.host-app button,.add{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.host-app button:hover:not(:disabled),.add:hover{border-color:var(--color-lavender);box-shadow:0 2px 9px #16131f30}
+.host-app .primary{background:linear-gradient(155deg,var(--color-lavender-hover),var(--color-lavender));box-shadow:0 2px 10px #7f6cd02b}
+.host-app .primary:hover:not(:disabled){background:var(--color-lavender-hover);color:var(--accent-ink)}
+.host-app .timeline-shell .tools{padding:5px 6px;background:var(--bg-track);border:1px solid var(--border-subtle);border-radius:9px}
+.host-app .timeline-shell .tools button{background:transparent;border-color:transparent}
+.host-app .timeline-shell .tools button:hover:not(:disabled){background:var(--bg-elevated);border-color:var(--border-subtle)}
+#fitTimeline[aria-pressed="true"]{border-color:var(--color-lavender);color:var(--color-lavender)}
+#pixyGuideTooltip{position:fixed;z-index:150;max-width:min(274px,calc(100vw - 20px));padding:11px 12px;border:1px solid var(--guide-border);border-radius:11px;background:var(--guide-bg);color:var(--guide-fg);box-shadow:var(--shadow-lg);font:12px/1.45 var(--font-sans);pointer-events:auto;overflow-wrap:anywhere;user-select:none}
+#pixyGuideTooltip:not([hidden]){animation:guideAppear .13s ease-out both}
+#pixyGuideTooltip .guide-header{display:flex;gap:9px;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+#pixyGuideTooltip .guide-name{font-weight:750;font-size:12px}
+#pixyGuideTooltip .guide-key{flex:none;max-width:130px;padding:2px 6px;background:var(--guide-key);color:var(--guide-fg);border-radius:5px;white-space:normal;font:600 10px/1.4 var(--font-sans);text-align:center}
+#pixyGuideTooltip .guide-description{color:var(--guide-muted)}
+@keyframes guideAppear{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#pixyGuideTooltip:not([hidden]){animation:none}.host-app button,.add{transition:none}}
+
 </style></head><body>
-<div class="host-app"><header><div class="brand"><img src="data:image/png;base64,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" alt="">Pixy<span>Kut</span></div><span class="project">CHROMEBRIDGE 01.1 · FOCUS + FIT</span><div class="header-actions"><button data-host="undo" aria-label="Undo">↶</button><button data-host="redo" aria-label="Redo">↷</button><button id="motion" aria-label="Toggle animations" aria-pressed="true">✧</button><button id="theme" aria-label="Switch theme">☀</button><button id="exportOpen" class="primary">Export</button></div></header>
+<div class="host-app"><header><div class="brand"><img src="data:image/png;base64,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" alt="">Pixy<span>Kut</span></div><span class="project">CHROMEBRIDGE 01.2 · PIXYGUIDE</span><div class="header-actions"><button data-host="undo" aria-label="Undo">↶</button><button data-host="redo" aria-label="Redo">↷</button><button id="motion" aria-label="Toggle animations" aria-pressed="true">✧</button><button id="theme" aria-label="Switch theme">☀</button><button id="exportOpen" class="primary">Export</button></div></header>
 <aside class="library"><div class="paneltitle"><h2>Media library</h2><label class="add">＋ Add<input id="files" type="file" accept="video/*,audio/*" multiple></label></div><p class="muted">Local video and audio. Import adds clips to the timeline.</p><div id="crate"></div><div class="tip"><img src="data:image/png;base64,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" alt=""><div><strong>Pixy tip</strong><p>Click a clip, then use the playhead to find your edit.</p></div></div></aside>
 <main class="monitor"><div class="paneltitle"><h2>Preview</h2><span class="muted">Single-track editing beta</span></div><div class="monitor-area"><video id="v" playsinline preload="metadata"></video></div><input id="seek" type="range" min="0" max="0" step=".01" value="0" aria-label="Clip playhead"><div class="transport"><button data-host="play" class="primary" title="Play (Space)">▶ Play</button><button data-host="pause" title="Pause (K)">Ⅱ Pause</button><div id="clock" aria-label="Clip time">0.00 / 0.00 s</div><label class="muted">Volume <input id="volume" type="range" min="0" max="1" step=".05" value="1" aria-label="Preview volume"></label><button data-host="sound">Restore sound</button></div><p id="audioStatus" role="status">Preview sound: on</p></main>
 <aside class="inspector"><div class="paneltitle"><h2>Clip inspector</h2></div><div class="prop"><label for="start">Source start (seconds)</label><input id="start" type="number" min="0" step=".01"></div><div class="prop"><label for="end">Source end (seconds)</label><input id="end" type="number" min="0" step=".01"></div><button data-host="trim" class="primary">Apply trim</button><details><summary>Keyboard shortcuts</summary><ul><li>Space — Play / pause; K — Pause</li><li>F — Fit entire timeline</li><li>On sliders, arrows and Home / End adjust the slider; Space still plays or pauses.</li><li>⌘/Ctrl+B — Split</li><li>⌘/Ctrl+C / X / V — Copy / Cut / Paste</li><li>⌘/Ctrl+D — Duplicate</li><li>⌘/Ctrl+Z — Undo</li><li>⌘/Ctrl+Shift+Z — Redo</li><li>Delete — Delete clip</li><li>← / → — Step</li><li>J / L — Seek 5 seconds</li><li>I / O — Set trim</li><li>M — Mute</li></ul></details><details><summary>Browser compatibility</summary><button type="button" id="chromeBridgeInspect">Run local diagnostics</button><pre id="chromeBridgeReport" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;max-height:200px;overflow:auto"></pre></details><p class="muted">Single-track beta. Multi-track, transitions, filters and transforms require additional engine interfaces.</p></aside>
@@ -209,6 +231,106 @@ document.addEventListener('keydown',function(e){if(dialog.hidden)return;if(e.key
  root.ARCChromeBridge={inspect:check};
  var btn=document.getElementById('chromeBridgeInspect'),report=document.getElementById('chromeBridgeReport');
  if(btn&&report)btn.addEventListener('click',function(){var result=check();report.textContent=JSON.stringify(result,null,2);report.hidden=false;});
+})(window);
+
+</script><script id="pixyguide-module">
+/* PixyGuide: presentation only, no editing or export operations. */
+(function(root){'use strict';
+ var mac=/Mac|iPhone|iPad|iPod/i.test(navigator.platform||''),mod=mac?'⌘':'Ctrl+';
+ var controls={
+  undo:['Undo','Reverse the last edit.',mod+'Z'],
+  redo:['Redo','Restore the last undone edit.',mac?'⇧⌘Z':'Ctrl+Shift+Z'],
+  play:['Play','Play the selected clip and continue along the timeline.','Space'],
+  pause:['Pause','Pause the preview at the current playhead.','K / Space'],
+  sound:['Restore sound','Unmute the preview and restore full preview volume.'],
+  split:['Split clip','Cut the selected clip into two at the playhead.',mod+'B / S'],
+  cut:['Cut clip','Remove the selected clip and copy it to the editing clipboard.',mod+'X'],
+  copy:['Copy clip','Copy the selected clip without changing the project.',mod+'C'],
+  paste:['Paste clip','Insert a copied clip after the selected clip.',mod+'V'],
+  remove:['Delete clip','Remove the selected clip and close the gap.','Delete'],
+  left:['Move clip left','Move the selected clip one place earlier in the sequence.','Alt+Shift+←'],
+  right:['Move clip right','Move the selected clip one place later in the sequence.','Alt+Shift+→'],
+  trim:['Apply trim','Keep the part of the clip between the source start and end times.','I / O at playhead'],
+  export:['Export video','Render the edited sequence at the chosen resolution. Keep this tab visible.']
+ };
+ var byId={
+  motion:['Animations','Turn playful interface animations on or off.'],
+  theme:['Change theme','Switch between Slate Lavender and Daylight.'],
+  exportOpen:['Export project','Open export settings to choose video resolution and filename.'],
+  files:['Add media','Choose local video or audio files. Imported files are added to the timeline.'],
+  seek:['Clip playhead','Scrub within the selected clip. Use the arrow keys for slider adjustment.'],
+  volume:['Preview volume','Adjust the listening volume. Space still plays and pauses.','Space'],
+  start:['Source start','Enter the starting time to keep from the original clip.'],
+  end:['Source end','Enter the ending time to keep from the original clip.'],
+  chromeBridgeInspect:['Run local diagnostics','Check this browser’s media and export capabilities without sending data.'],
+  timelineZoom:['Timeline zoom','Drag right to zoom in, or fully left to see the whole project. Space still plays and pauses.'],
+  fitTimeline:['Fit entire timeline','Show every clip from start to finish without horizontal scrolling.','F'],
+  projectSeek:['Project playhead','Scrub anywhere in the complete edited timeline.'],
+  exportClose:['Close export settings','Return to the editor. You cannot close this dialog while rendering.','Esc'],
+  quality:['Resolution','Choose 480p for smaller files or 720p for HD video.'],
+  outputName:['Filename','Name your exported video. The app adds the supported file extension.'],
+  download:['Save video','Download the completed rendered video to your device.']
+ };
+ function describe(el){
+  if(!el)return null;var command=el.getAttribute('data-host');
+  if(command&&controls[command])return controls[command];
+  if(byId[el.id])return byId[el.id];
+  if(el.matches('#crate button'))return ['Add media to timeline',el.textContent.trim()+' — click to append another instance.'];
+  if(el.matches('#timeline .host-clip'))return ['Select clip',el.textContent.trim()+' — click to select, drag to reorder.','S / '+mod+'B'];
+  if(el.matches('summary'))return [el.textContent.trim(),'Expand or collapse this help panel.','Enter / Space'];
+  return null;
+ }
+ root.PixyGuide={describe:describe,commands:controls,controls:byId};
+ var tip=document.createElement('div');tip.id='pixyGuideTooltip';tip.setAttribute('role','tooltip');tip.hidden=true;
+ var header=document.createElement('div');header.className='guide-header';
+ var title=document.createElement('span');title.className='guide-name';
+ var key=document.createElement('kbd');key.className='guide-key';
+ var body=document.createElement('div');body.className='guide-description';
+ header.appendChild(title);header.appendChild(key);tip.appendChild(header);tip.appendChild(body);document.body.appendChild(tip);
+ var active=null,prevDesc=null,delay=null,leave=null,overTip=false;
+ function target(node){return node&&node.closest?node.closest('.host-app button,.host-app input,.host-app summary,#exportDialog button,#exportDialog select,#exportDialog input,#download'):null;}
+ function position(){
+  if(!active||tip.hidden||!active.isConnected)return;
+  var r=active.getBoundingClientRect(),t=tip.getBoundingClientRect(),w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+  var x=Math.max(8,Math.min(w-t.width-8,r.left+(r.width-t.width)/2));
+  var above=r.top-t.height-8,below=r.bottom+8,y=(active.type==='range'&&below+t.height<=h-8)?below:(above>=8?above:below);
+  tip.style.left=x+'px';tip.style.top=Math.max(8,Math.min(h-t.height-8,y))+'px';
+ }
+ function hide(){
+  clearTimeout(delay);clearTimeout(leave);delay=leave=null;tip.hidden=true;overTip=false;
+  if(active){if(prevDesc===null)active.removeAttribute('aria-describedby');else active.setAttribute('aria-describedby',prevDesc);}
+  active=null;prevDesc=null;
+ }
+ function show(el){
+  if(!el||!el.isConnected)return;var info=describe(el);if(!info)return;
+  title.textContent=info[0];body.textContent=info[1];key.textContent=info[2]||'';key.hidden=!info[2];
+  tip.hidden=false;position();
+ }
+ function begin(el,wait){
+  if(!el||!describe(el))return;
+  if(active===el){clearTimeout(leave);return;}
+  hide();active=el;prevDesc=el.getAttribute('aria-describedby');el.setAttribute('aria-describedby',((prevDesc||'')+' '+tip.id).trim());var info=describe(el);
+  title.textContent=info[0];body.textContent=info[1];key.textContent=info[2]||'';key.hidden=!info[2];
+  delay=setTimeout(function(){if(active===el)show(el);},wait);
+ }
+ function deferHide(){clearTimeout(leave);leave=setTimeout(function(){if(!overTip)hide();},200);}
+ // Native title tooltips would duplicate the shared card. Retain accessible names.
+ function clearNativeTitles(){document.querySelectorAll('.host-app button[title],#exportDialog button[title]').forEach(function(el){if(describe(el))el.removeAttribute('title')});}
+ clearNativeTitles();
+ // Re-rendered timeline controls use delegation; native tooltip removed on entry.
+ document.addEventListener('pointerover',function(e){if(e.pointerType==='touch')return;var el=target(e.target);if(!el||!describe(el))return;if(el.hasAttribute('title'))el.removeAttribute('title');begin(el,360);});
+ document.addEventListener('pointerout',function(e){var el=target(e.target);if(el!==active||!active)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;deferHide();});
+ document.addEventListener('focusin',function(e){var el=target(e.target);if(el&&describe(el)) {if(el.hasAttribute('title'))el.removeAttribute('title');if(el.matches(':focus-visible'))begin(el,150);}});
+ document.addEventListener('focusout',function(e){if(target(e.target)===active)hide();});
+ tip.addEventListener('pointerenter',function(){overTip=true;clearTimeout(leave);});
+ tip.addEventListener('pointerleave',function(){overTip=false;deferHide();});
+ document.addEventListener('pointerdown',function(e){if(!tip.contains(e.target))hide();},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'||(e.key!=='Tab'&&active))hide();});
+ document.addEventListener('scroll',function(){if(active&&!active.isConnected)hide();else if(active)position();},true);
+ root.addEventListener('resize',position);
+ // Editing re-renders can remove the hovered clip. Avoid orphaned tooltips.
+ var track=document.getElementById('timeline');
+ if(track&&root.MutationObserver)new MutationObserver(function(){if(active&&!active.isConnected)hide();}).observe(track,{childList:true});
 })(window);
 
 </script></body></html>
